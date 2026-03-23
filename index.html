@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mounir Portfolio</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+}
+
+img.profile {
+    width: 120px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+h1 { font-size: 40px; }
+
+/* BUTTON */
+.btn {
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.download { background: #22c55e; }
+.preview { background: #f59e0b; }
+
+.btn:hover { transform: scale(1.05); }
+
+/* SECTION */
+section {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* SKILLS */
+.skills span {
+    background: #1e293b;
+    padding: 10px;
+    margin: 5px;
+    display: inline-block;
+    border-radius: 6px;
+}
+
+/* PROJECTS */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.project {
+    background: #1e293b;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.project img {
+    width: 100%;
+}
+
+.project:hover {
+    transform: translateY(-5px);
+}
+
+/* FORM */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: none;
+}
+
+button {
+    padding: 12px;
+    background: #3b82f6;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* PDF */
+#cvViewer { display: none; margin-top: 20px; }
+iframe { width: 100%; height: 600px; border: none; }
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="profile.jpg" class="profile">
+    <h1>Mounir Elhachemy</h1>
+    <p>Développeur Web | Marketing Digital</p>
+
+    <a href="cv-mounir.pdf" download class="btn download">📥 CV</a>
+    <button class="btn preview" onclick="showCV()">👁️ Voir CV</button>
+</header>
+
+<section>
+    <h2>À propos</h2>
+    <p>Développeur web basé à Marrakech, spécialisé en HTML, CSS, JavaScript et Python.</p>
+</section>
+
+<section>
+    <h2>Compétences</h2>
+    <div class="skills">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        <span>Python</span><span>Photoshop</span>
+    </div>
+</section>
+
+<section>
+    <h2>Projects</h2>
+    <div class="projects">
+        <div class="project">
+            <img src="project1.jpg">
+            <p>Site E-commerce</p>
+        </div>
+
+        <div class="project">
+            <img src="project2.jpg">
+            <p>Portfolio Website</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Mon CV</h2>
+    <div id="cvViewer">
+        <iframe src="cv-mounir.pdf"></iframe>
+    </div>
+</section>
+
+<section>
+    <h2>Contact</h2>
+    <form onsubmit="sendMessage(event)">
+        <input type="text" placeholder="Nom" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Message" required></textarea>
+        <button type="submit">Envoyer</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Mounir</p>
+</footer>
+
+<script>
+function showCV() {
+    document.getElementById("cvViewer").style.display = "block";
+}
+
+function sendMessage(e) {
+    e.preventDefault();
+    alert("Message envoyé !");
+}
+</script>
+
+</body>
+</html>
